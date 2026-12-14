@@ -16,12 +16,16 @@ STATUS_VI = {
 PRODUCT_PATTERNS = [
     ("StrikePro 77", r"strikepro\s*77|vot-n77"),
     ("AeroLite 10", r"aerolite\s*10|vot-n10"),
+    ("SwiftFlex 55", r"swiftflex\s*55|vot-n55"),
     ("Thunder 99", r"thunder\s*99|vot-n99"),
     ("CourtGrip S1", r"courtgrip\s*s1|giày\s*s1|giay\s*s1|giay-s1"),
     ("FeatherStep S2", r"featherstep\s*s2|giày\s*s2|giay-s2"),
     ("Snap-63", r"snap-?63|cuoc-63"),
     ("Dura-65", r"dura-?65|cuoc-65"),
     ("Tour Pro", r"tour\s*pro|cau-pro"),
+    ("DryGrip", r"drygrip|qc-01"),
+    ("CourtPack B1", r"courtpack\s*b1|balo-b1"),
+    ("AeroDry T1", r"aerodry\s*t1|ao-t1"),
 ]
 
 

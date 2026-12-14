@@ -11,6 +11,18 @@
     }
   },
   {
+    "sku": "VOT-N55",
+    "name": "NNT SwiftFlex 55",
+    "category": "vợt cầu lông",
+    "price_vnd": 1390000,
+    "max_tension_kg": 12.0,
+    "note": "Phản tạt nhanh, linh hoạt đánh đôi",
+    "stock": {
+      "4U-G5": 5,
+      "5U-G5": 3
+    }
+  },
+  {
     "sku": "VOT-N77",
     "name": "NNT StrikePro 77",
     "category": "vợt cầu lông",
@@ -90,6 +102,41 @@
     "stock": {
       "76": 9,
       "77": 14
+    }
+  },
+  {
+    "sku": "QC-01",
+    "name": "Quấn cán chống trượt NNT DryGrip",
+    "category": "quấn cán phụ kiện",
+    "price_vnd": 35000,
+    "note": "Thấm hút mồ hôi tốt, chống trơn",
+    "stock": {
+      "Đen": 25,
+      "Trắng": 18,
+      "Tím": 0
+    }
+  },
+  {
+    "sku": "BALO-B1",
+    "name": "Balo cầu lông NNT CourtPack B1",
+    "category": "balo túi vợt",
+    "price_vnd": 650000,
+    "note": "Có ngăn đựng vợt cách nhiệt và ngăn giày riêng",
+    "stock": {
+      "Đen-Đỏ": 4,
+      "Xanh-Navy": 2
+    }
+  },
+  {
+    "sku": "AO-T1",
+    "name": "Áo thi đấu NNT AeroDry T1",
+    "category": "áo quần trang phục",
+    "price_vnd": 290000,
+    "note": "Vải thoáng khí khô nhanh",
+    "stock": {
+      "M": 7,
+      "L": 5,
+      "XL": 0
     }
   }
 ]
