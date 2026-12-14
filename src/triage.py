@@ -10,9 +10,23 @@ from src.schemas import SupportTriage
 
 load_dotenv()
 
-API_KEY = os.getenv("FIT_API_KEY")
-BASE_URL = os.getenv("FIT_BASE_URL")
-MODEL_NAME = os.getenv("MODEL_NAME")
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "").strip().lower()
+if not LLM_PROVIDER:
+    LLM_PROVIDER = "gemini" if os.getenv("GEMINI_API_KEY") else "fit"
+
+if LLM_PROVIDER == "gemini":
+    API_KEY = os.getenv("GEMINI_API_KEY")
+    BASE_URL = os.getenv(
+        "GEMINI_BASE_URL",
+        "https://generativelanguage.googleapis.com/v1beta/openai/",
+    )
+    MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+elif LLM_PROVIDER == "fit":
+    API_KEY = os.getenv("FIT_API_KEY")
+    BASE_URL = os.getenv("FIT_BASE_URL")
+    MODEL_NAME = os.getenv("FIT_MODEL") or os.getenv("MODEL_NAME")
+else:
+    raise ValueError(f"LLM_PROVIDER khong hop le: {LLM_PROVIDER!r}. Chi chon 'gemini' hoac 'fit'.")
 
 _client: OpenAI | None = None
 
@@ -22,7 +36,9 @@ def _get_client() -> OpenAI:
     global _client
     if _client is None:
         if not API_KEY or not BASE_URL or not MODEL_NAME:
-            raise ValueError("Thieu FIT_API_KEY, FIT_BASE_URL hoac MODEL_NAME trong .env!")
+            raise ValueError(
+                f"Thieu API key / BASE_URL / MODEL cho provider '{LLM_PROVIDER}' trong .env!"
+            )
         _client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
     return _client
 
@@ -178,7 +194,7 @@ def classify_message(
             resp = _get_client().chat.completions.create(
                 model=MODEL_NAME,
                 messages=messages,
-                max_tokens=512,
+                max_tokens=2048,
             )
             raw_text = (resp.choices[0].message.content or "").strip()
 
