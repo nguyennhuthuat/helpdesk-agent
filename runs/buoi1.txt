@@ -1,0 +1,100 @@
+NNT BADMINTON HELPDESK AGENT — LAB BUỔI 1 OUTPUT
+Thời gian chạy: 2026-12-14 09:54:55
+Chế độ: real LLM API | Budget: 6 bước
+
+========================================================================
+CÂU 1 · Mức Thấp (1 Tool call — Tra cứu 1 đơn hàng)
+Khách: Shop kiểm tra giúp mình đơn NNT1024 giao tới đâu rồi, SĐT 0901234567.
+========================================================================
+[Triage] status=classified | intent=order_lookup | order_id=NNT1024 | phone=0901234567
+
+--- Step 1/6 ---
+[Tool Call] get_order_status({"order_id": "NNT1024"})
+[Tool Result] {"ok": true, "order_id": "NNT1024", "customer_name": "Nguyễn Minh An", "phone": "0901234567", "status": "dang_dan_vot", "items": ["VOT-N77 (4U-G5)", "CUOC-63 (Vàng, căng 10.5kg)"], "total_vnd": 2010000, "custom_strung": true, "eta": "2026-12-15"}
+
+--- Step 2/6 ---
+[Stop] reason=completed | steps=2
+
+[Tổng kết] stop_reason=completed | steps=2 | tool_calls=1
+[Trả lời cuối]:
+Dạ, em đã kiểm tra thông tin đơn hàng **NNT1024** của anh/chị (SĐT: 0901234567):
+
+- **Trạng thái:** Đang đan vợt (`dang_dan_vot`)
+- **Sản phẩm:** 
+  - Vợt VOT-N77 (4U-G5)
+  - Cước CUOC-63 (Màu vàng, mức căng 10.5kg)
+- **Tổng tiền:** 2.010.000đ
+- **Dự kiến giao hàng:** 15/12/2026
+
+Shop đang tiến hành đan cước theo đúng yêu cầu của anh/chị và sẽ sớm bàn giao cho bên vận chuyển ạ! Anh/chị cần hỗ trợ thêm thông tin nào không ạ?
+
+========================================================================
+CÂU 2 · Mức Trung Bình (Nhiều Tool call — Tra đơn + Kiểm tra 2 size giày còn/hết)
+Khách: Mình mới nhận giày đơn NNT1025 bị hơi chật, shop xem giúp mình đơn này và kiểm tra giày CourtGrip S1 còn size 42 hoặc size 43 không nhé?
+========================================================================
+[Triage] status=classified | intent=return_warranty | order_id=NNT1025 | phone=None
+
+--- Step 1/6 ---
+[Tool Call] get_order_status({"order_id": "NNT1025"})
+[Tool Result] {"ok": true, "order_id": "NNT1025", "customer_name": "Trần Bảo Châu", "phone": "0900001025", "status": "da_giao", "items": ["GIAY-S1 (Size 41)"], "total_vnd": 1290000, "custom_strung": false, "delivered_at": "2026-12-11"}
+[Tool Call] check_inventory({"query": "CourtGrip S1"})
+[Tool Result] {"ok": true, "sku": "GIAY-S1", "name": "NNT CourtGrip S1", "price_vnd": 1290000, "note": "Form hơi ôm, chân bè nên lên 0.5-1 size", "stock": {"39": 3, "40": 2, "41": 5, "42": 0, "43": 1}}
+
+--- Step 2/6 ---
+[Stop] reason=completed | steps=2
+
+[Tổng kết] stop_reason=completed | steps=2 | tool_calls=2
+[Trả lời cuối]:
+Chào bạn, em đã kiểm tra thông tin đơn hàng **NNT1025** của mình:
+- Sản phẩm bạn đã nhận là **Giày NNT CourtGrip S1 size 41** (đã giao ngày 11/12/2026). 
+
+Về yêu cầu kiểm tra size giày đổi:
+- Mẫu **CourtGrip S1** hiện **đã hết size 42**, nhưng **còn 1 đôi size 43** đấy ạ.
+
+Do form giày S1 hơi ôm (chân bè nên lên 1 size), nếu chân bạn đi size 41 bị chật thì size 43 có thể sẽ hơi rộng một chút tùy thuộc vào form chân thực tế. Bạn có muốn shop hỗ trợ thủ tục đổi sang size 43 không ạ?
+
+========================================================================
+CÂU 3 · Mức Cao (Đa bước, dùng tối đa Tool — 2 đơn có 1 đơn không tồn tại + kiểm tra combo 4 món có điều kiện dự phòng)
+Khách: Nhờ shop kiểm tra giúp mình 2 đơn NNT1026 và NNT9999 giao tới đâu rồi. Tiện thể mình muốn mua thêm combo mới gồm: vợt StrikePro 77 bản 3U (nếu hết thì xem giúp bản 4U), cước Snap-63 màu Vàng, quấn cán DryGrip màu Tím và balo CourtPack B1 — kiểm tra tồn kho và báo giá từng món giúp mình nhé!
+========================================================================
+[Triage] status=classified | intent=stock_check | order_id=NNT1026 | phone=None
+
+--- Step 1/6 ---
+[Tool Call] get_order_status({"order_id": "NNT1026"})
+[Tool Result] {"ok": true, "order_id": "NNT1026", "customer_name": "Lê Quốc Huy", "phone": "0900001026", "status": "dang_giao", "items": ["VOT-N10 (4U-G5, căng 10kg)", "CAU-PRO (Tốc độ 77)"], "total_vnd": 1135000, "custom_strung": true, "eta": "2026-12-14"}
+[Tool Call] get_order_status({"order_id": "NNT9999"})
+[Tool Result] {"ok": false, "error": "order_not_found", "hint": "Không tìm thấy đơn NNT9999. Hãy nhờ khách kiểm tra lại mã đơn."}
+[Tool Call] check_inventory({"variant": "3U", "query": "StrikePro 77"})
+[Tool Result] {"ok": true, "sku": "VOT-N77", "name": "NNT StrikePro 77", "price_vnd": 1850000, "max_tension_kg": 12.5, "note": "Công thủ toàn diện, thân trung bình", "variant": "3U-G5", "in_stock": false, "quantity": 0}
+[Tool Call] check_inventory({"query": "Snap-63", "variant": "Vàng"})
+[Tool Result] {"ok": true, "sku": "CUOC-63", "name": "Cước trợ lực NNT Snap-63", "price_vnd": 160000, "note": "Độ dày 0.63mm, nổ cầu to, trợ lực tốt", "variant": "Vàng", "in_stock": true, "quantity": 12}
+[Tool Call] check_inventory({"variant": "Tím", "query": "DryGrip"})
+[Tool Result] {"ok": true, "sku": "QC-01", "name": "Quấn cán chống trượt NNT DryGrip", "price_vnd": 35000, "note": "Thấm hút mồ hôi tốt, chống trơn", "variant": "Tím", "in_stock": false, "quantity": 0}
+[Tool Call] check_inventory({"query": "CourtPack B1"})
+[Tool Result] {"ok": true, "sku": "BALO-B1", "name": "Balo cầu lông NNT CourtPack B1", "price_vnd": 650000, "note": "Có ngăn đựng vợt cách nhiệt và ngăn giày riêng", "stock": {"Đen-Đỏ": 4, "Xanh-Navy": 2}}
+
+--- Step 2/6 ---
+[Tool Call] check_inventory({"query": "StrikePro 77", "variant": "4U"})
+[Tool Result] {"ok": true, "sku": "VOT-N77", "name": "NNT StrikePro 77", "price_vnd": 1850000, "max_tension_kg": 12.5, "note": "Công thủ toàn diện, thân trung bình", "variant": "4U-G5", "in_stock": true, "quantity": 4}
+
+--- Step 3/6 ---
+[Stop] reason=completed | steps=3
+
+[Tổng kết] stop_reason=completed | steps=3 | tool_calls=7
+[Trả lời cuối]:
+Chào anh/chị, em xin gửi thông tin chi tiết về đơn hàng và sản phẩm anh/chị yêu cầu ạ:
+
+**1. Kiểm tra đơn hàng:**
+* **Đơn NNT1026:** Trạng thái **Đang giao**, dự kiến giao vào ngày **14/12/2026**. Đơn gồm vợt VOT-N10 (4U-G5, căng 10kg) và cầu CAU-PRO.
+* **Đơn NNT9999:** Shop **không tìm thấy** mã đơn hàng này, anh/chị vui lòng kiểm tra lại giúp em nhé.
+
+**2. Kiểm tra tồn kho và báo giá combo mới:**
+* **Vợt StrikePro 77:** 
+  * Bản 3U: Đã hết hàng.
+  * Bản 4U: **Còn hàng**, giá **1.850.000 VNĐ**.
+* **Cước Snap-63 (màu Vàng):** **Còn hàng**, giá **160.000 VNĐ**.
+* **Quấn cán DryGrip (màu Tím):** Đã hết hàng (anh/chị có thể tham khảo các màu khác đang sẵn có tại shop).
+* **Balo CourtPack B1:** **Còn hàng** (có sẵn các màu Đen-Đỏ và Xanh-Navy), giá **650.000 VNĐ**.
+
+Anh/chị có muốn điều chỉnh sang bản 4U của vợt hoặc đổi màu quấn cán để chốt đơn combo này không ạ?
+
